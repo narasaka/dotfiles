@@ -368,7 +368,16 @@ require('lazy').setup {
             end
           end,
         },
-        denols = {},
+        denols = {
+          -- skip deno when a package.json is closer than deno.json (e.g. a Bun project inside a Deno tree)
+          root_dir = function(bufnr, on_dir)
+            local deno_root = vim.fs.root(bufnr, { 'deno.json', 'deno.jsonc' })
+            local node_root = vim.fs.root(bufnr, { 'package.json' })
+            if deno_root and not (node_root and #node_root > #deno_root) then
+              on_dir(deno_root)
+            end
+          end,
+        },
         lua_ls = {
           settings = {
             Lua = {
