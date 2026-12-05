@@ -609,15 +609,15 @@ require('lazy').setup {
     'mrjones2014/smart-splits.nvim',
     config = function()
       require('smart-splits').setup {
-        default_amount = 3,
-        at_edge = 'wrap',
+        resize = { amount = 3 },
+        move = { at_edge = 'wrap' },
       }
 
       vim.keymap.set('n', '<C-h>', require('smart-splits').move_cursor_left)
       vim.keymap.set('n', '<C-j>', require('smart-splits').move_cursor_down)
       vim.keymap.set('n', '<C-k>', require('smart-splits').move_cursor_up)
       vim.keymap.set('n', '<C-l>', require('smart-splits').move_cursor_right)
-      vim.keymap.set('n', '<C-\\>', require('smart-splits').move_cursor_previous)
+      vim.keymap.set('n', '<C-\\>', '<C-w>p')
 
       vim.keymap.set('n', '<A-h>', require('smart-splits').resize_left)
       vim.keymap.set('n', '<A-j>', require('smart-splits').resize_down)
