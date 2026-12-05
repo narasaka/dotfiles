@@ -137,6 +137,9 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # go
 export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
 
+# cargo
+export PATH="$PATH:$HOME/.cargo/bin"
+
 # pnpm
 if (( _IS_MAC )); then
   export PNPM_HOME="$HOME/Library/pnpm"
@@ -219,3 +222,6 @@ function y() {
 
 # machine-specific overrides
 [[ -f ~/.zsh_local ]] && source ~/.zsh_local
+
+# nub
+export PATH="$HOME/.nub/bin:$PATH"
