@@ -216,7 +216,8 @@ require('lazy').setup {
   {
     'neovim/nvim-lspconfig',
     dependencies = {
-      { 'williamboman/mason.nvim', config = true },
+      -- append so mise-managed binaries win over anything Mason installs
+      { 'williamboman/mason.nvim', opts = { PATH = 'append' } },
       'williamboman/mason-lspconfig.nvim',
       'WhoIsSethDaniel/mason-tool-installer.nvim',
       { 'j-hui/fidget.nvim', opts = {} },
@@ -393,18 +394,15 @@ require('lazy').setup {
         ruff = {},
       }
 
-      require('mason').setup()
-
-      local ensure_installed = vim.tbl_keys(servers or {})
-      vim.list_extend(ensure_installed, {
-        'stylua',
-      })
-      require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+      -- Mason only installs the TypeScript/web tooling. Everything else (clangd, gopls, pyright,
+      -- rust_analyzer, lua_ls, ruff, stylua) is managed by mise: ~/.config/mise/config.toml
+      require('mason-tool-installer').setup { ensure_installed = { 'ts_ls', 'tailwindcss', 'biome', 'denols' } }
       for server_name, server in pairs(servers) do
         server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
         vim.lsp.config(server_name, server)
+        vim.lsp.enable(server_name)
       end
-      require('mason-lspconfig').setup()
+      require('mason-lspconfig').setup { automatic_enable = false }
     end,
   },
   {
