@@ -1,0 +1,31 @@
+[
+  {
+    "name": "New York",
+    "zone": "America/New_York"
+  },
+  {
+    "name": "Jakarta",
+    "zone": "Asia/Jakarta",
+    "lat": -6.21462,
+    "lon": 106.84513,
+    "region": "Jakarta Special Capital Region, ID"
+  },
+  {
+    "name": "London",
+    "zone": "Europe/London"
+  },
+  {
+    "name": "Leipzig",
+    "zone": "Europe/Berlin",
+    "lat": 51.33962,
+    "lon": 12.37129,
+    "region": "Saxony, DE"
+  },
+  {
+    "name": "Sydney",
+    "zone": "Australia/Sydney",
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "region": "New South Wales, AU"
+  }
+]

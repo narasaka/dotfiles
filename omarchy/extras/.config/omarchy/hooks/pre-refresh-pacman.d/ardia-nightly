@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ -r /etc/pacman.d/ardia-nightly.conf ]] || exit 0
+if ! pacman-conf --repo-list | grep -Fxq ardia-nightly; then
+  printf '\nInclude = /etc/pacman.d/ardia-nightly.conf\n' | sudo tee -a /etc/pacman.conf >/dev/null
+fi

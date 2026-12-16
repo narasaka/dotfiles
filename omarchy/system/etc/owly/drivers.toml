@@ -1,0 +1,7 @@
+# Keep the MT7922 awake during AirDrop. Owly restores the original settings on release.
+[devices."14c3:0616"]
+status = "untested"
+mode = "exclusive"
+channels = [6]
+mt76_pm_off = true
+issues = ["MT7922 discovery may stall. Close and reopen the AirDrop sheet to retry."]

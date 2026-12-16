@@ -1,0 +1,3 @@
+# OBSBOT Meet 2: camera and mic share one USB device; keep it powered so an
+# autosuspend/resume glitch can't take both down. Sorted next to the Shure rule.
+ACTION=="add|bind", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="3564", ATTR{idProduct}=="fefb", TEST=="power/control", ATTR{power/control}="on"

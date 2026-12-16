@@ -207,6 +207,7 @@ step_dotfiles() {
   local backup_dir pkg src rel target
   backup_dir="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
   for pkg in */; do
+    [[ $pkg == omarchy/ ]] && continue
     pkg="${pkg%/}"
     while IFS= read -r -d '' src; do
       rel="${src#"$pkg"/}"

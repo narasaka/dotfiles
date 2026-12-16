@@ -1,0 +1,3 @@
+station = "wlp4s0"
+allow_untested = true
+channels = [6]

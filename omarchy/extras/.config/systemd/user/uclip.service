@@ -1,0 +1,17 @@
+[Unit]
+Description=UClip desktop clipboard sync
+After=graphical-session.target
+PartOf=graphical-session.target
+StartLimitIntervalSec=30s
+StartLimitBurst=8
+
+[Service]
+Type=notify
+ExecStart=:"%h/.local/share/mise/installs/go/latest/bin/uclip" up
+Restart=always
+RestartSec=3
+TimeoutStopSec=8
+Environment="XDG_CONFIG_HOME=%h/.config"
+
+[Install]
+WantedBy=graphical-session.target

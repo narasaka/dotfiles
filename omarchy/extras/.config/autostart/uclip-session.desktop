@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=UClip
+Exec=sh -c "if systemctl --user is-enabled --quiet uclip.service; then systemctl --user --no-block restart uclip.service; fi"

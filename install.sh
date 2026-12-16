@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Links every package in this repo into $HOME with stow. If files are already
-# in the way, you pick which ones to overwrite from a checklist.
+# Stow the shared packages or one of the optional Omarchy profiles.
+# Resolve conflicts from a checklist and back up replaced files.
 
 if [ -z "${BASH_VERSION:-}" ]; then exec bash "$0" "$@"; fi
 
@@ -8,6 +8,23 @@ set -eu
 
 dotfiles_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$dotfiles_dir"
+case ${1:-} in
+  --omarchy|--omarchy-extras)
+    dotfiles_dir="$dotfiles_dir/omarchy"
+    cd "$dotfiles_dir"
+    if [[ $1 == --omarchy ]]; then packages=(desktop/); else packages=(extras/); fi
+    ;;
+  '')
+    packages=()
+    for pkg in */; do
+      [[ $pkg == omarchy/ ]] && continue
+      # Omarchy manages Ghostty's theme include and font itself.
+      [[ $pkg == ghostty/ && -d /usr/share/omarchy ]] && continue
+      packages+=("$pkg")
+    done
+    ;;
+  *) echo "Usage: ./install.sh [--omarchy|--omarchy-extras]" >&2; exit 2 ;;
+esac
 
 backup_dir="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 ignores=()
@@ -19,7 +36,7 @@ reset="$esc[0m" bold="$esc[1m" dim="$esc[2m"
 red="$esc[31m" green="$esc[32m" yellow="$esc[33m" cyan="$esc[36m"
 
 run_stow() {
-  LC_ALL=C stow --target="$HOME" --no-folding ${ignores[@]+"${ignores[@]}"} "$@" */
+  LC_ALL=C stow --target="$HOME" --no-folding ${ignores[@]+"${ignores[@]}"} "$@" "${packages[@]}"
 }
 
 # Print each conflicting target (relative to $HOME), one per line.
@@ -34,7 +51,7 @@ conflicts() {
 # Path of the file in this repo that would be linked to ~/$1.
 source_of() {
   local pkg
-  for pkg in */; do
+  for pkg in "${packages[@]}"; do
     if [ -e "$pkg$1" ] || [ -L "$pkg$1" ]; then
       printf '%s\n' "$dotfiles_dir/$pkg$1"
       return

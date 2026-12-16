@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ardia Nightly
+Exec=ardia-nightly %U
+Icon=ardia
+Terminal=false
+Categories=Network;WebBrowser;
+StartupWMClass=dev.ardia.browser

@@ -1,0 +1,3 @@
+#!/bin/sh
+export ARDIA_DATA_DIR="$HOME/.local/share/ardia-nightly"
+exec "$HOME/Applications/Ardia-Nightly.AppImage" "$@"

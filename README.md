@@ -11,6 +11,17 @@ my configs managed by [stow](https://www.gnu.org/software/stow/manual/stow.html)
 - opencode: opencode editor config + custom commands
 - tmux: tmux config
 
+## omarchy
+
+[My Omarchy profile](omarchy/README.md) includes Hyprland, Hex, mise, the bar,
+theme, terminal font, default apps and optional hardware and services.
+
+```sh
+./install.sh                  # shared dotfiles
+./install.sh --omarchy        # desktop config
+./omarchy/preferences.sh      # apply choices inside the desktop session
+```
+
 ## ubuntu fresh install
 
 sets up a full dev environment on ubuntu 24.04 from scratch.
@@ -64,7 +75,7 @@ the script is idempotent -- safe to re-run.
 ./install.sh
 ```
 
-this runs `stow */ --no-folding` to symlink everything into `~`.
+This links the shared packages with GNU Stow. On Omarchy it leaves Ghostty to the desktop. The Omarchy profiles require an explicit choice.
 
 ## t3 code theme
 

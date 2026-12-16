@@ -1,0 +1,18 @@
+[Unit]
+Description=AirDrop receiver with approval prompts
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/libexec/airdrop-receiver.py
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=12
+KillMode=mixed
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=%h/Downloads %h/.local/state %t
+
+[Install]
+WantedBy=graphical-session.target
